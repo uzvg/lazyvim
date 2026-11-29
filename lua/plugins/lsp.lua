@@ -28,16 +28,14 @@ return {
     end,
   },
   {
-    -- 同理：conform 的 markdownlint 只在存在 source=="markdownlint" 的诊断时才运行，
-    -- nvim-lint 的 markdown 诊断已在上面的配置里移除，这条格式化链路永远不会触发。
+    -- lang.markdown extra 给 markdown 挂了 prettier + markdownlint-cli2 + markdown-toc，
+    -- markdown-toc 会自动往文档里写目录，这里只保留 prettier。
     "stevearc/conform.nvim",
     optional = true,
-    opts = {
-      formatters_by_ft = {
-        markdown = { "prettier", "markdown-toc" },
-        ["markdown.mdx"] = { "prettier", "markdown-toc" },
-      },
-    },
+    opts = function(_, opts)
+      opts.formatters_by_ft.markdown = { "prettier" }
+      opts.formatters_by_ft["markdown.mdx"] = { "prettier" }
+    end,
   },
   {
     -- extra 仍会把 markdownlint-cli2 加进 ensure_installed（opts_extend 会追加列表，无法覆盖），
